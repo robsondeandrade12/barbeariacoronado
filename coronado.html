@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barbearia Coronado | Balneário Camboriú</title>
+  <meta name="description" content="Barbearia Coronado em Balneário Camboriú. Cortes masculinos, barba, cuidados premium e experiência completa próximo à roda gigante na Barra Norte.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-dark: #050608;
+      --bg-card: #111219;
+      --accent: #f5b049;
+      --accent-soft: rgba(245, 176, 73, 0.15);
+      --text: #f5f5f5;
+      --muted: #9ea0aa;
+      --border: #232433;
+      --radius-lg: 18px;
+      --radius-full: 999px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
+      --transition-fast: 0.2s ease;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #17192a 0, #050608 55%, #020308 100%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(5, 6, 8, 0.98), rgba(5, 6, 8, 0.6), transparent);
+      border-bottom: 1px solid rgba(245, 176, 73, 0.06);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 16px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo-text span:first-child {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .logo-text span:last-child {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      padding: 6px 0;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      width: 16px;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(37, 211, 102, 0.4);
+      color: #e9fff3;
+      font-size: 13px;
+      background: radial-gradient(circle at top left, rgba(37, 211, 102, 0.35), rgba(5, 6, 8, 0.95));
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.65);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+      cursor: pointer;
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.8);
+      background: radial-gradient(circle at top, rgba(37, 211, 102, 0.5), #050608);
+    }
+
+    .btn-whatsapp-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(233, 255, 243, 0.5);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    main {
+      padding-bottom: 60px;
+    }
+
+    .hero {
+      padding: 60px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(245, 176, 73, 0.4);
+      background: rgba(12, 10, 6, 0.8);
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px var(--accent-soft);
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 24px;
+    }
+
+    .hero-highlight {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: linear-gradient(90deg, rgba(245, 176, 73, 0.12), transparent);
+      border-radius: var(--radius-full);
+      padding: 9px 14px;
+      border: 1px solid rgba(245, 176, 73, 0.35);
+      font-size: 12px;
+      margin-bottom: 26px;
+    }
+
+    .hero-highlight strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 26px;
+      border-radius: var(--radius-full);
+      border: none;
+      background: radial-gradient(circle at top left, #f5b049, #e2972d);
+      color: #21160a;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 1);
+    }
+
+    .btn-secondary {
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 8px 0;
+    }
+
+    .hero-note {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hero-note span {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top left, rgba(245, 176, 73, 0.18), #06060b);
+      border-radius: 24px;
+      padding: 18px 18px 18px;
+      border: 1px solid rgba(245, 176, 73, 0.3);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 10% -10%, rgba(245, 176, 73, 0.36), transparent 55%);
+      opacity: 0.75;
+      pointer-events: none;
+    }
+
+    .hero-card-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+    }
+
+    .hero-photo {
+      height: 210px;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(135deg, #0f111d, #050608);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .hero-photo::after {
+      content: "Sua foto aqui";
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.55);
+      background: rgba(5, 6, 8, 0.8);
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-photo-chair {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      border: 1px dashed rgba(245, 176, 73, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      padding: 10px;
+    }
+
+    .hero-card-info-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero-card-info-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .hero-stat {
+      flex: 1 1 80px;
+      border-radius: 14px;
+      background: rgba(5, 6, 8, 0.88);
+      border: 1px solid rgba(245, 176, 73, 0.15);
+      padding: 8px 10px;
+      font-size: 11px;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    .hero-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #d9ffe8;
+      background: rgba(18, 107, 55, 0.8);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .hero-open-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #5eff9a;
+      box-shadow: 0 0 0 5px rgba(94, 255, 154, 0.25);
+    }
+
+    section {
+      padding: 20px 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 18px;
+    }
+
+    .section-title span {
+      color: var(--accent);
+    }
+
+    .section-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      max-width: 320px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .card-tag {
+      font-size: 10px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(245, 176, 73, 0.12);
+      border: 1px solid rgba(245, 176, 73, 0.4);
+      color: var(--accent);
+    }
+
+    .card-body {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .price {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .time {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.6fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .about-text {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .about-text strong {
+      color: var(--text);
+    }
+
+    .about-list {
+      margin-top: 10px;
+      list-style: none;
+    }
+
+    .about-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .about-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .about-hours {
+      background: radial-gradient(circle at top, rgba(245, 176, 73, 0.18), #050608);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      border: 1px solid rgba(245, 176, 73, 0.3);
+      font-size: 12px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed rgba(245, 176, 73, 0.25);
+    }
+
+    .hours-day {
+      color: var(--muted);
+    }
+
+    .hours-time {
+      font-weight: 500;
+    }
+
+    .hours-note {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .gallery-item {
+      position: relative;
+      height: 120px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #151722, #050608);
+      border: 1px dashed rgba(245, 176, 73, 0.5);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .gallery-item span {
+      opacity: 0.85;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .testimonial {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 14px 14px 12px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
+    }
+
+    .testimonial-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .testimonial-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .stars {
+      font-size: 11px;
+      color: #f6c453;
+    }
+
+    .testimonial-source {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.8fr);
+      gap: 18px;
+    }
+
+    .contact-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .contact-item {
+      margin-bottom: 10px;
+    }
+
+    .contact-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .contact-value {
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .map-placeholder {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      height: 220px;
+      background: linear-gradient(135deg, #101224, #050608);
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 16px 0 20px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .footer-social a {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(8, 8, 12, 0.9);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .cards-grid,
+      .testimonials-grid,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-photo {
+        order: -1;
+      }
+
+      .cards-grid {
+        gap: 14px;
+      }
+
+      .testimonials-grid {
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 28px;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-card {
+        padding: 14px;
+      }
+
+      .hero-photo {
+        height: 170px;
+      }
+
+      .cards-grid,
+      .testimonials-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <div class="logo">
+          <div class="logo-mark">BC</div>
+          <div class="logo-text">
+            <span>Barbearia Coronado</span>
+            <span>Barra Norte · Balneário Camboriú</span>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="#sobre">Sobre</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#galeria">Galeria</a>
+          <a href="#contato">Contato</a>
+          <a class="btn-whatsapp" href="https://wa.me/SEU_NUMERO_AQUI" target="_blank" rel="noopener">
+            <span class="btn-whatsapp-icon">?</span>
+            <span>Agendar no WhatsApp</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="badge">
+              <div class="badge-dot"></div>
+              <span>Experiência premium em cortes masculinos</span>
+            </div>
+            <h1>
+              Seu corte, sua marca.<br />
+              <span>Barbearia Coronado</span> em alto nível.
+            </h1>
+            <p class="hero-subtitle">
+              Ambiente moderno, barbearia de alto padrão e atendimento profissional
+              para homens que valorizam estilo, conforto e detalhes. Próximo à roda
+              gigante na Barra Norte, em Balneário Camboriú.
+            </p>
+
+            <div class="hero-highlight">
+              <strong>Barra Norte · BC</strong>
+              <span>— Fácil acesso, próximo à roda gigante e praia.</span>
+            </div>
+
+            <div class="hero-cta-row">
+              <a class="btn-primary" href="https://wa.me/SEU_NUMERO_AQUI" target="_blank" rel="noopener">
+                Agendar agora
+              </a>
+              <button class="btn-secondary" onclick="document.getElementById('servicos').scrollIntoView({behavior:'smooth'});">
+                Ver serviços e valores ?
+              </button>
+            </div>
+
+            <p class="hero-note">
+              <span>Vaga com hora marcada</span> · Evite espera e garanta seu horário.
+            </p>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-card-inner">
+              <div class="hero-photo">
+                <div class="hero-photo-chair">
+                  Troque por uma foto real da sua barbearia ou cadeira de barbeiro.
+                </div>
+              </div>
+              <div>
+                <p class="hero-card-info-title">Uma barbearia pensada para você</p>
+                <p class="hero-card-info-sub">
+                  Música boa, atendimento profissional e aquele cuidado que todo homem merece.
+                </p>
+                <div class="hero-stats">
+                  <div class="hero-stat">
+                    <strong>+1000</strong>
+                    <span>Clientes atendidos</span>
+                  </div>
+                  <div class="hero-stat">
+                    <strong>5.0?</strong>
+                    <span>Avaliação dos clientes</span>
+                  </div>
+                </div>
+                <div class="hero-open">
+                  <div class="hero-open-dot"></div>
+                  <span>Atendendo hoje mediante agendamento</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>        
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Sobre a <span>Coronado</span></h2>
+          </div>
+          <p class="section-subtitle">
+            Mais que corte de cabelo, oferecemos uma experiência completa de cuidado
+            masculino em um dos pontos mais valorizados de Balneário Camboriú.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              A <strong>Barbearia Coronado</strong> nasceu para homens que não abrem mão
+              de um visual bem cuidado e de um ambiente com estilo. Localizada na
+              <strong>Barra Norte, bairro Pioneiros</strong>, pertinho da roda gigante,
+              somos aquele lugar certo para você se arrumar antes de um compromisso,
+              um encontro ou simplesmente se presentear.
+            </p>
+            <ul class="about-list">
+              <li>
+                <div class="about-dot"></div>
+                <span>Atendimento individual e personalizado</span>
+              </li>
+              <li>
+                <div class="about-dot"></div>
+                <span>Barbearia moderna com ambiente confortável</span>
+              </li>
+              <li>
+                <div class="about-dot"></div>
+                <span>Técnicas atualizadas de corte e barba</span>
+              </li>
+              <li>
+                <div class="about-dot"></div>
+                <span>Fácil acesso e estacionamento próximo</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="about-hours">
+            <h3 style="font-size:14px; margin-bottom:10px;">Horário de funcionamento</h3>
+            <div class="hours-row">
+              <span class="hours-day">Segunda</span>
+              <span class="hours-time">Fechado</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Terça a Sexta</span>
+              <span class="hours-time">09h00 às 19h00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Sábado</span>
+              <span class="hours-time">09h00 às 18h00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Domingo</span>
+              <span class="hours-time">Sob consulta</span>
+            </div>
+            <p class="hours-note">
+              O atendimento é preferencialmente com hora marcada para garantir que você seja
+              atendido com calma, atenção e zero pressa. Chame no WhatsApp e veja os horários disponíveis.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Serviços &amp; <span>valores</span></h2>
+          </div>
+          <p class="section-subtitle">
+            Escolha o serviço ideal para você. Valores podem ser ajustados conforme seu posicionamento.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Corte Masculino Premium</h3>
+              <span class="card-tag">Mais pedido</span>
+            </div>
+            <p class="card-body">
+              Corte na tesoura ou máquina, finalização com produto profissional e
+              orientações para manter o estilo em casa.
+            </p>
+            <div class="card-footer">
+              <span class="price">R$ 60,00</span>
+              <span class="time">30–40 min</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Barba Completa</h3>
+              <span class="card-tag">Clássico</span>
+            </div>
+            <p class="card-body">
+              Desenho de barba, aparo, toalha quente e finalização com balm para
+              pele e fios mais alinhados.
+            </p>
+            <div class="card-footer">
+              <span class="price">R$ 45,00</span>
+              <span class="time">25–30 min</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Corte + Barba</h3>
+              <span class="card-tag">Combo</span>
+            </div>
+            <p class="card-body">
+              O combo perfeito para sair renovado: corte completo + barba alinhada
+              no mesmo atendimento.
+            </p>
+            <div class="card-footer">
+              <span class="price">R$ 95,00</span>
+              <span class="time">50–60 min</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Corte Infantil</h3>
+            </div>
+            <p class="card-body">
+              Para os pequenos ficarem estilosos com todo cuidado e paciência que eles merecem.
+            </p>
+            <div class="card-footer">
+              <span class="price">R$ 45,00</span>
+              <span class="time">30–35 min</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Acabamento / Pezinho</h3>
+            </div>
+            <p class="card-body">
+              Manutenção rápida para manter o corte sempre em dia entre um agendamento e outro.
+            </p>
+            <div class="card-footer">
+              <span class="price">R$ 25,00</span>
+              <span class="time">15–20 min</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Serviço Personalizado</h3>
+            </div>
+            <p class="card-body">
+              Tem uma necessidade específica? Fale com a gente pelo WhatsApp e montamos um atendimento sob medida.
+            </p>
+            <div class="card-footer">
+              <span class="price">Sob consulta</span>
+              <span class="time">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Galeria de <span>estilos</span></h2>
+          </div>
+          <p class="section-subtitle">
+            Substitua os blocos abaixo por fotos reais da sua barbearia e dos seus cortes.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <span>Foto da barbearia<br/>Ambiente interno</span>
+          </div>
+          <div class="gallery-item">
+            <span>Corte degradê<br/>antes / depois</span>
+          </div>
+          <div class="gallery-item">
+            <span>Corte clássico<br/>executivo</span>
+          </div>
+          <div class="gallery-item">
+            <span>Detalhe da barba<br/>linha e acabamento</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">O que falam da <span>Coronado</span></h2>
+          </div>
+          <p class="section-subtitle">
+            Use aqui avaliações reais dos clientes do Google ou Instagram.
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial">
+            <div class="testimonial-header">
+              <span class="testimonial-name">João Silva</span>
+              <span class="stars">?????</span>
+            </div>
+            <p>
+              “Melhor barbearia da Barra Norte. Atendimento top, ambiente agradável e
+              o corte sempre sai do jeito que eu peço.”
+            </p>
+            <p class="testimonial-source">Avaliação do Google</p>
+          </div>
+          <div class="testimonial">
+            <div class="testimonial-header">
+              <span class="testimonial-name">Lucas Pereira</span>
+              <span class="stars">?????</span>
+            </div>
+            <p>
+              “Super pontual, preço justo e muita atenção aos detalhes. Já virei cliente fixo.”
+            </p>
+            <p class="testimonial-source">Cliente recorrente</p>
+          </div>
+          <div class="testimonial">
+            <div class="testimonial-header">
+              <span class="testimonial-name">Carlos Andrade</span>
+              <span class="stars">?????</span>
+            </div>
+            <p>
+              “Ambiente bonito, organizado e bem localizado. Perfeito para dar aquele tapa no visual.”
+            </p>
+            <p class="testimonial-source">Comentário no Instagram</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Contato &amp; <span>localização</span></h2>
+          </div>
+          <p class="section-subtitle">
+            Fale com a gente pelo WhatsApp para tirar dúvidas e agendar seu horário.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-item">
+              <div class="contact-label">WhatsApp</div>
+              <div class="contact-value">
+                <a href="https://wa.me/SEU_NUMERO_AQUI" target="_blank" rel="noopener">
+                  (47) 9 XXXX-XXXX
+                </a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-label">Endereço</div>
+              <div class="contact-value">
+                Barra Norte · Bairro Pioneiros<br/>
+                Balneário Camboriú · Próximo à roda gigante
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-label">Instagram</div>
+              <div class="contact-value">
+                <a href="https://instagram.com/SEU_INSTAGRAM" target="_blank" rel="noopener">
+                  @SEU_INSTAGRAM
+                </a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-label">Como agendar</div>
+              <div class="contact-value">
+                Clique no botão abaixo para falar direto com a barbearia pelo WhatsApp:
+              </div>
+            </div>
+            <a class="btn-whatsapp" href="https://wa.me/SEU_NUMERO_AQUI" target="_blank" rel="noopener">
+              <span class="btn-whatsapp-icon">?</span>
+              <span>Agendar agora pelo Whats</span>
+            </a>
+          </div>
+
+          <div class="map-placeholder">
+            Substitua este bloco por um mapa do Google Maps da sua barbearia.<br/><br/>
+            No Google Maps, clique em “Compartilhar &gt; Incorporar um mapa” e cole aqui o &lt;iframe&gt;.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <span>© <span id="year"></span> Barbearia Coronado · Balneário Camboriú - SC</span>
+        <div class="footer-social">
+          <a href="https://instagram.com/SEU_INSTAGRAM" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://wa.me/SEU_NUMERO_AQUI" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </footer>
+</body>
+</html>
